@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Last Time — when did I last do this? A calm log for everyday things. No reminders, no nagging. Just an answer when you ask.">
+<meta name="theme-color" content="#faf6ef">
+<title>Last Time — when did I last do this?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>🕰️ Last Time</h1>
+      <p class="subtitle">When did I last do this? Log it once, and the answer is always here — no reminders, no nagging, no alarms.</p>
+    </div>
+    <button id="theme-toggle" class="icon-btn" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+  </header>
+
+  <div class="search">
+    <label class="sr-only" for="search">Search your things</label>
+    <input id="search" type="search" placeholder="Search — try “hair”…" autocomplete="off" aria-describedby="search-hint">
+    <p class="hint" id="search-hint">Type any word — “hair”, “bed”, “plants” — and see the last time, instantly. Esc clears.</p>
+  </div>
+
+  <section class="stats" aria-label="Your stats">
+    <div class="stat"><b id="stat-logs">0</b><span>total logs</span></div>
+    <div class="stat"><b id="stat-week">0</b><span>this week</span></div>
+    <div class="stat"><b id="stat-streak">0</b><span>day streak</span></div>
+    <div class="stat"><b id="stat-consistent">—</b><span id="stat-consistent-label">most consistent</span></div>
+  </section>
+
+  <h2>Your things</h2>
+  <div id="things" aria-live="polite"></div>
+
+  <h2>Add something to track</h2>
+  <section class="card">
+    <p class="hint" style="margin-top:0">Anything you keep forgetting — chores, self-care, maintenance. Tap a suggestion, or type your own.</p>
+    <div class="suggestions" id="suggestions"></div>
+    <form id="add-form" class="add-row">
+      <label class="sr-only" for="new-thing">New thing to track</label>
+      <input id="new-thing" type="text" placeholder="e.g. Changed the furnace filter" maxlength="80" autocomplete="off">
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+  </section>
+
+  <h2>Your data</h2>
+  <section class="card">
+    <p class="hint" style="margin-top:0">Everything lives only on this device, in your browser. Nothing is uploaded anywhere. Export a backup whenever you like.</p>
+    <div class="data-row">
+      <button class="btn" id="export-json" type="button">Export JSON</button>
+      <button class="btn" id="export-csv" type="button">Export CSV</button>
+      <label class="btn" for="import-file" style="display:inline-flex;align-items:center">Import JSON</label>
+      <input id="import-file" type="file" accept="application/json,.json" class="sr-only">
+      <button class="btn danger" id="clear-all" type="button">Clear everything…</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Last Time · made for brains that forget the small stuff. Your data never leaves this device.</p>
+  </footer>
+</main>
+
+<dialog id="log-dialog" aria-labelledby="log-title">
+  <form id="log-form" method="dialog">
+    <h2 id="log-title">Log a past time</h2>
+    <input type="hidden" id="log-thing-id">
+    <div class="field">
+      <label for="log-date">When did you do it?</label>
+      <input id="log-date" type="datetime-local" required>
+      <p class="help">Defaults to now — change it if you did it earlier.</p>
+    </div>
+    <div class="field">
+      <label for="log-note">Note <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <input id="log-note" type="text" placeholder="e.g. deep clean, with the good shampoo" maxlength="120">
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="submit">Save log</button>
+      <button class="btn" type="button" id="log-cancel">Cancel</button>
+      <button class="btn danger" type="button" id="log-delete" style="display:none">Delete this log</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="thing-dialog" aria-labelledby="thing-title">
+  <form id="thing-form" method="dialog">
+    <h2 id="thing-title">Edit thing</h2>
+    <div class="field">
+      <label for="thing-name">Name</label>
+      <input id="thing-name" type="text" maxlength="80" required>
+    </div>
+    <div class="field">
+      <label for="thing-target">Remind me gently every… <span style="font-weight:400;color:var(--muted)">(days, optional)</span></label>
+      <input id="thing-target" type="number" min="1" max="365" placeholder="e.g. 7">
+      <p class="help">Leave blank and I'll learn your usual gap from your history instead. This never sends a notification — the thing just turns amber when it's due.</p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="submit">Save</button>
+      <button class="btn" type="button" id="thing-cancel">Cancel</button>
+      <button class="btn danger" type="button" id="thing-delete">Delete thing…</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

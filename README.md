@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://last-time-ot21.netlify.app/"><strong>▶ Try it live — Last Time</strong></a>
+</p>
+
+<p align="center">
   <img src="logo.png" width="128" height="128" alt="Last Time logo — a teal clock with a green checkmark">
 </p>
 

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" width="128" height="128" alt="Last Time logo — a teal clock with a green checkmark">
+</p>
+
 # Last Time — when did I last do this?
 
 A calm log for everyday things, built for the ADHD / "I forgot when I last

@@ -5,11 +5,9 @@
 # Last Time — when did I last do this?
 
 A calm log for everyday things, built for the ADHD / "I forgot when I last
-did that" problem from
-[@moonlitmunchiez](https://x.com/moonlitmunchiez/status/2128875485576773902)
-(Dec 4, 2026): *"is there an app that you can just remember stuff?? … I want
-something like the normal calender but if I put it on a specific date, I can
-search for the last time I did something."*
+did that" problem: *"is there an app that you can just remember stuff?? … I
+want something like the normal calender but if I put it on a specific date, I
+can search for the last time I did something."*
 
 Reminder apps nag with notifications. A calendar can't answer "when did I last
 do X?" This app does exactly one thing: **log it once, and the answer is

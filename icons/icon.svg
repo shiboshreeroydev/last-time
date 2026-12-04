@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Last Time logo — a clock with a check mark">
+  <rect width="512" height="512" rx="112" fill="#faf6ef"/>
+  <circle cx="256" cy="256" r="150" fill="#fffdf8" stroke="#2f7d6d" stroke-width="18"/>
+  <path d="M256 156v100l72 44" fill="none" stroke="#2b2620" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 356l36 36 84-92" fill="none" stroke="#2f7d6d" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
